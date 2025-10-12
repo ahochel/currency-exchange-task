@@ -1,10 +1,10 @@
 import Head from "next/head";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
+import Router from "@/router/Router";
 import styles from "@/styles/Home.module.css";
-import WelcomePage from "./routes/welcomePage";
 
 export default function Home() {
-  const [state, send] = useExchangeActor();
+  const [state] = useExchangeActor();
 
   return (
     <>
@@ -15,75 +15,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <div className={`${styles.page}`}>
-        {state.matches("welcomePage") && <WelcomePage />}
-
-        {state.matches("currencyRatesPage") && (
-          <>
-            <button
-              type="button"
-              onClick={() =>
-                send({ type: "SELECT_PAIR", pair: { from: "PLN", to: "USD" } })
-              }
-            >
-              Ustaw parę walutową
-            </button>
-            <button type="button" onClick={() => send({ type: "NEXT" })}>
-              Dalej
-            </button>
-          </>
-        )}
-
-        {state.matches("currencyExchangePage") && (
-          <>
-            <button
-              type="button"
-              onClick={() => send({ type: "SET_AMOUNT", amount: 4 })}
-            >
-              Ustaw kwotę
-            </button>
-            <button
-              type="button"
-              onClick={() => send({ type: "CONFIRM_AMOUNT" })}
-            >
-              Dalej
-            </button>
-          </>
-        )}
-
-        {state.matches("exchangeSummaryPage") && (
-          <>
-            <p>
-              Para walutowa: {state.context.selectedPair?.from} /{" "}
-              {state.context.selectedPair?.to}
-            </p>
-            <p>Wartość: {state.context.amount}</p>
-            <button
-              type="button"
-              onClick={() => send({ type: "CONFIRM_EXCHANGE" })}
-            >
-              Dalej
-            </button>
-          </>
-        )}
-
-        {state.matches("paymentPage.transaction.loading") && (
-          <>
-            <p>Czekaj...</p>
-            <p>Trwa procesowanie płatności</p>
-          </>
-        )}
-
-        {state.matches("paymentPage.transaction.success") && (
-          <>
-            <p>Zapłacono</p>
-            <button
-              type="button"
-              onClick={() => send({ type: "CONFIRM_EXCHANGE" })}
-            >
-              Dalej
-            </button>
-          </>
-        )}
+        <Router />
 
         <p>{JSON.stringify(state.value)}</p>
         <p>{JSON.stringify(state.context)}</p>
