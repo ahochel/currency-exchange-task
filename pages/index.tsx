@@ -1,7 +1,30 @@
+import {
+  Button,
+  Card,
+  CardContent,
+  CssBaseline,
+  createTheme,
+  styled,
+  ThemeProvider,
+} from "@mui/material";
 import Head from "next/head";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
 import Router from "@/router/Router";
-import styles from "@/styles/Home.module.css";
+
+const theme = createTheme({
+  shape: { borderRadius: 8 },
+});
+
+const Container = styled("div")(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
+  height: "100vh",
+  padding: theme.spacing(2),
+}));
+
+const onLangChange = (_lang: string) => {};
 
 export default function Home() {
   const [state] = useExchangeActor();
@@ -14,12 +37,28 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div className={`${styles.page}`}>
-        <Router />
+      <ThemeProvider theme={theme}>
+        <CssBaseline />
+        <Container>
+          <Card elevation={3} sx={{ maxWidth: 600 }}>
+            <CardContent>
+              <div style={{ marginTop: 16, display: "flex", gap: 8 }}>
+                <Button onClick={() => onLangChange("pl")} variant="outlined">
+                  PL
+                </Button>
+                <Button onClick={() => onLangChange("en")} variant="outlined">
+                  EN
+                </Button>
+              </div>
 
-        <p>{JSON.stringify(state.value)}</p>
-        <p>{JSON.stringify(state.context)}</p>
-      </div>
+              <Router />
+
+              <p>{JSON.stringify(state.value)}</p>
+              <p>{JSON.stringify(state.context)}</p>
+            </CardContent>
+          </Card>
+        </Container>
+      </ThemeProvider>
     </>
   );
 }

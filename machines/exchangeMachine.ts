@@ -1,10 +1,9 @@
 import { assign, createMachine, fromPromise, type StateFrom } from "xstate";
 
 export interface Currency {
-  code: string;
-  name: string;
-  buyRate: number;
-  sellRate: number;
+  currency: string;
+  buy: number;
+  sell: number;
 }
 
 export interface Transaction {
@@ -17,7 +16,7 @@ export interface Transaction {
 export interface ExchangeContext {
   acceptedTerms: boolean;
   currencies: Currency[];
-  selectedPair: { from: string; to: string } | null;
+  selectedPair: Currency | null;
   amount: number | null;
   transaction: Transaction | null;
   error?: string;
@@ -26,12 +25,11 @@ export interface ExchangeContext {
 export type ExchangeEvent =
   | { type: "SET_ACCEPTED_TERMS"; value: boolean }
   | { type: "NEXT" }
-  | { type: "SELECT_PAIR"; pair: { from: string; to: string } }
+  | { type: "SELECT_PAIR"; pair: Currency }
   | { type: "SET_AMOUNT"; amount: number }
   | { type: "CONFIRM_AMOUNT" }
   | { type: "CONFIRM_EXCHANGE" }
   | { type: "PAYMENT_SUCCESS" };
-
 
 export const exchangeMachine = createMachine(
   {
@@ -166,7 +164,9 @@ export const exchangeMachine = createMachine(
                   },
                 },
               },
-              success: { on: { NEXT: '#exchange.paymentPage.payment.loading' } },
+              success: {
+                on: { NEXT: "#exchange.paymentPage.payment.loading" },
+              },
               failure: { on: { CONFIRM_EXCHANGE: "loading" } },
             },
           },
@@ -200,7 +200,6 @@ export const exchangeMachine = createMachine(
     },
   },
   {
-
     actions: {
       setCurrencies: assign({
         currencies: ({ event }: any) => event.output,
@@ -222,42 +221,61 @@ export const exchangeMachine = createMachine(
     },
 
     actors: {
-      fetchCurrencies: fromPromise(() => new Promise(resolve => window.setTimeout(() => {
-        resolve([]);
-        // const res = await fetch("/currencies");
-        // if (!res.ok) throw new Error("Failed to fetch currencies");
-        // return res.json();
-      }, 2000))),
+      fetchCurrencies: fromPromise(
+        () =>
+          new Promise((resolve) =>
+            window.setTimeout(() => {
+              resolve([
+                {
+                  currency: "USD/PLN",
+                  buy: 1.0,
+                  sell: 1.0,
+                },
+              ]);
+              // const res = await fetch("/currencies");
+              // if (!res.ok) throw new Error("Failed to fetch currencies");
+              // return res.json();
+            }, 2000),
+          ),
+      ),
 
       makeTransaction: fromPromise(
-        async ({ input }: { input: ExchangeContext }) => new Promise(resolve => window.setTimeout(() => {
-          resolve([]);
-          // const res = await fetch("/transaction", {
-          //   method: "POST",
-          //   headers: { "Content-Type": "application/json" },
-          //   body: JSON.stringify({
-          //     from: input.selectedPair?.from,
-          //     to: input.selectedPair?.to,
-          //     amount: input.amount,
-          //   }),
-          // });
-          // if (!res.ok) throw new Error("Transaction failed");
-          // return res.json();
-        }, 2000))),
+        async ({ input }: { input: ExchangeContext }) =>
+          new Promise((resolve) =>
+            window.setTimeout(() => {
+              resolve([]);
+              // const res = await fetch("/transaction", {
+              //   method: "POST",
+              //   headers: { "Content-Type": "application/json" },
+              //   body: JSON.stringify({
+              //     from: input.selectedPair?.from,
+              //     to: input.selectedPair?.to,
+              //     amount: input.amount,
+              //   }),
+              // });
+              // if (!res.ok) throw new Error("Transaction failed");
+              // return res.json();
+            }, 2000),
+          ),
+      ),
 
       makePayment: fromPromise(
-        async ({ input }: { input: ExchangeContext }) => new Promise(resolve => window.setTimeout(() => {
-          resolve([]);
-          // const res = await fetch("/pay", {
-          //   method: "POST",
-          //   headers: { "Content-Type": "application/json" },
-          //   body: JSON.stringify({
-          //     transactionId: input.transaction?.id,
-          //   }),
-          // });
-          // if (!res.ok) throw new Error("Payment failed");
-          // return res.json();
-       }, 2000))),
+        async ({ input }: { input: ExchangeContext }) =>
+          new Promise((resolve) =>
+            window.setTimeout(() => {
+              resolve([]);
+              // const res = await fetch("/pay", {
+              //   method: "POST",
+              //   headers: { "Content-Type": "application/json" },
+              //   body: JSON.stringify({
+              //     transactionId: input.transaction?.id,
+              //   }),
+              // });
+              // if (!res.ok) throw new Error("Payment failed");
+              // return res.json();
+            }, 2000),
+          ),
+      ),
     },
   },
 );

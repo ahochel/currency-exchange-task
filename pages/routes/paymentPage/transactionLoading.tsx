@@ -1,8 +1,12 @@
+import { CircularProgress, Container, Typography } from "@mui/material";
+
 export default function TransactionLoading() {
   return (
-    <>
-      <p>Czekaj...</p>
-      <p>Trwa procesowanie płatności</p>
-    </>
+    <Container>
+      <Typography variant="h5" gutterBottom>
+        Płatność
+      </Typography>
+      <CircularProgress />
+    </Container>
   );
 }
