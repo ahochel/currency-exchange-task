@@ -1,13 +1,15 @@
 import { Button, Checkbox, FormControlLabel, Typography } from "@mui/material";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
+import { useTranslation } from "@/hooks/useTranslation";
 
 export default function WelcomePage() {
   const [state, send] = useExchangeActor();
+  const { t } = useTranslation("WELCOME_PAGE");
 
   return (
     <>
       <Typography variant="h5" gutterBottom>
-        Regulamin
+        {t("HEADER")}
       </Typography>
       <Typography variant="body2" paragraph>
         Lorem ipsum dolor sit amet, regulamin akceptujesz żeby iść dalej...

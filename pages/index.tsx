@@ -8,6 +8,7 @@ import {
   ThemeProvider,
 } from "@mui/material";
 import Head from "next/head";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
 import Router from "@/router/Router";
 
@@ -23,8 +24,6 @@ const Container = styled("div")(({ theme }) => ({
   height: "100vh",
   padding: theme.spacing(2),
 }));
-
-const onLangChange = (_lang: string) => {};
 
 export default function Home() {
   const [state] = useExchangeActor();
@@ -43,12 +42,7 @@ export default function Home() {
           <Card elevation={3} sx={{ maxWidth: 600 }}>
             <CardContent>
               <div style={{ marginTop: 16, display: "flex", gap: 8 }}>
-                <Button onClick={() => onLangChange("pl")} variant="outlined">
-                  PL
-                </Button>
-                <Button onClick={() => onLangChange("en")} variant="outlined">
-                  EN
-                </Button>
+                <LanguageSwitcher />
               </div>
 
               <Router />

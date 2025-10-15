@@ -1,12 +1,12 @@
 import { useMemo } from "react";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
 import type { ExchangeState } from "@/machines/exchangeMachine";
-import CurrencyExchangePage from "@/pages/routes/currencyExchangePage";
-import CurrencyRatesPage from "@/pages/routes/currencyRatesPage";
-import ExchangeSummaryPage from "@/pages/routes/exchangeSummaryPage";
-import TransactionLoading from "@/pages/routes/paymentPage/transactionLoading";
-import TransactionSuccess from "@/pages/routes/paymentPage/transactionSuccess";
-import WelcomePage from "@/pages/routes/welcomePage";
+import CurrencyExchangePage from "@/pages/routes/CurrencyExchangePage";
+import CurrencyRatesPage from "@/pages/routes/CurrencyRatesPage";
+import ExchangeSummaryPage from "@/pages/routes/ExchangeSummaryPage";
+import TransactionLoading from "@/pages/routes/paymentPage/TransactionLoading";
+import TransactionSuccess from "@/pages/routes/paymentPage/TransactionSuccess";
+import WelcomePage from "@/pages/routes/WelcomePage";
 
 type RouteRule = {
   matches: (state: ExchangeState) => boolean;

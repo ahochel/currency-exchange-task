@@ -1,28 +1,7 @@
-import { useActorRef, useSelector } from "@xstate/react";
-import { createContext, useContext } from "react";
-import type { ActorRef } from "xstate";
-import {
-  type ExchangeEvent,
-  type ExchangeState,
-  exchangeMachine,
-} from "@/machines/exchangeMachine";
-
-const ExchangeActorContext = createContext<ActorRef<
-  ExchangeState,
-  ExchangeEvent
-> | null>(null);
-
-export const ExchangeProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
-  const actor = useActorRef(exchangeMachine);
-
-  return (
-    <ExchangeActorContext.Provider value={actor}>
-      {children}
-    </ExchangeActorContext.Provider>
-  );
-};
+import { useSelector } from "@xstate/react";
+import { useContext } from "react";
+import { ExchangeActorContext } from "@/context/ExchangeActorContext";
+import type { ExchangeEvent, ExchangeState } from "@/machines/exchangeMachine";
 
 export const useExchangeActor = (): [
   ExchangeState,
