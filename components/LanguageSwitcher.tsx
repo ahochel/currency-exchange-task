@@ -4,10 +4,6 @@ import type React from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 
 const Wrapper = styled("div")(({ theme }) => ({
-  position: "fixed",
-  top: theme.spacing(2),
-  right: theme.spacing(2),
-  zIndex: 10,
   display: "flex",
   justifyContent: "flex-end",
   alignItems: "center",

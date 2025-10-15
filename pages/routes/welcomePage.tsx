@@ -1,4 +1,10 @@
-import { Button, Checkbox, FormControlLabel, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Checkbox,
+  FormControlLabel,
+  Typography,
+} from "@mui/material";
 import { useExchangeActor } from "@/hooks/useExchangeActor";
 import { useTranslation } from "@/hooks/useTranslation";
 
@@ -8,11 +14,14 @@ export default function WelcomePage() {
 
   return (
     <>
-      <Typography variant="h5" gutterBottom>
+      <Typography variant="h2" gutterBottom>
         {t("HEADER")}
       </Typography>
-      <Typography variant="body2" paragraph>
-        Lorem ipsum dolor sit amet, regulamin akceptujesz żeby iść dalej...
+      <Typography variant="h3" gutterBottom>
+        {t("HEADER_2")}
+      </Typography>
+      <Typography variant="body2" component={"p"} sx={{ mt: 2 }}>
+        {t("TOS")}
       </Typography>
 
       <FormControlLabel
@@ -27,18 +36,20 @@ export default function WelcomePage() {
             }
           />
         }
-        label="Akceptuję regulamin"
+        sx={{ mt: 2 }}
+        label={t("CHECKBOX")}
       />
 
-      <Button
-        variant="contained"
-        color="primary"
-        fullWidth
-        onClick={() => send({ type: "NEXT" })}
-        style={{ marginTop: 16, transition: "all 0.2s ease" }}
-      >
-        Next
-      </Button>
+      <Box display="flex" justifyContent="flex-end">
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={() => send({ type: "NEXT" })}
+          style={{ marginTop: 16, transition: "all 0.2s ease" }}
+        >
+          {t("NEXT")}
+        </Button>
+      </Box>
     </>
   );
 }
